@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reflexo X1 - Melhor de 3</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Fonte bonita -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <!-- Confetes (aparece só quando alguém vence a partida) -->
+  <div id="confetti" class="confetti-container"></div>
+
+  <!-- Overlay de contagem de round -->
+  <div id="roundOverlay" class="round-overlay hidden">
+    <div class="round-overlay-content">
+      <div id="roundOverlayTitle" class="round-overlay-title">SEGUNDO ROUND</div>
+      <div id="roundOverlayCountdown" class="round-overlay-count">5</div>
+    </div>
+  </div>
+
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <span class="logo-text">ReflexoX1</span>
+      </div>
+      <p class="subtitle">
+        Jogo de reflexo <strong>melhor de 3</strong>. Dois jogadores no mesmo aparelho. Quem reage mais rápido, vence a rodada.
+      </p>
+    </header>
+
+    <main class="main">
+      <!-- Placar principal -->
+      <section class="scoreboard">
+        <div class="score-card score-main">
+          <span class="label">Placar (Melhor de 3)</span>
+          <div class="score-vs">
+            <div class="player-tag player-1">Jogador 1</div>
+            <div class="score-value">
+              <span id="scoreP1">0</span>
+              <span class="score-x">x</span>
+              <span id="scoreP2">0</span>
+            </div>
+            <div class="player-tag player-2">Jogador 2</div>
+          </div>
+          <span class="round-info">Rodada <span id="currentRound">1</span> de 3</span>
+        </div>
+
+        <div class="score-card">
+          <span class="label">Seu último tempo (Jogador 1)</span>
+          <span class="value" id="lastYou">--</span>
+          <span class="unit">ms</span>
+        </div>
+
+        <div class="score-card">
+          <span class="label">Último tempo do Jogador 2</span>
+          <span class="value" id="lastOpponent">--</span>
+          <span class="unit">ms</span>
+        </div>
+      </section>
+
+      <!-- Área do jogo -->
+      <section class="game-area">
+        <div class="game-card">
+          <div class="turn-info">
+            <span id="turnPlayer" class="badge badge-p1">Vez do Jogador 1</span>
+            <span id="matchStatus" class="badge badge-neutral">Partida aguardando início</span>
+          </div>
+
+          <div class="status-text" id="statusText">
+            Toque em <strong>COMEÇAR PARTIDA</strong>, e o jogo vai rodar <strong>sozinho</strong> até o fim da melhor de 3.
+          </div>
+
+          <div class="circle-wrapper">
+            <div id="clickCircle" class="circle circle-idle"></div>
+          </div>
+
+          <button id="startButton" class="btn-primary">
+            COMEÇAR PARTIDA
+          </button>
+
+          <p class="hint">
+            ❗ Não clique enquanto estiver <span class="red">vermelho</span>, ou sua jogada será inválida.<br />
+            ✅ Quando ficar <span class="green">verde</span>, clique o mais rápido possível.
+          </p>
+        </div>
+      </section>
+
+      <!-- Resumo das rodadas -->
+      <section class="results">
+        <h2>Resumo das rodadas</h2>
+        <div class="round-row round-header">
+          <span>Rodada</span>
+          <span>Jogador 1</span>
+          <span>Jogador 2</span>
+          <span>Vencedor</span>
+        </div>
+        <div id="roundResults"></div>
+      </section>
+
+      <!-- Instruções -->
+      <section class="instructions">
+        <h2>Como jogar (2 pessoas no mesmo aparelho)</h2>
+        <ol>
+          <li>Jogador 1 toca em <strong>COMEÇAR PARTIDA</strong>.</li>
+          <li>O jogo cuida de tudo: cada rodada tem vez do Jogador 1 e depois do Jogador 2.</li>
+          <li>O círculo ficará <span class="red">vermelho</span> e depois <span class="green">verde</span>.</li>
+          <li>Assim que ficar <span class="green">verde</span>, clique o mais rápido possível.</li>
+          <li>Quem tiver o menor tempo na rodada ganha 1 ponto.</li>
+          <li>Após 3 rodadas ou alguém fazer 2 pontos, o jogo mostra o vencedor com confetes 🎉.</li>
+          <li>Depois é só tocar em <strong>REINICIAR PARTIDA</strong> para jogar de novo.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Protótipo local • Depois podemos evoluir para modo online, login e sistema de moedas.</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
